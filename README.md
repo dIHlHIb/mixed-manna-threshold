@@ -39,3 +39,11 @@ The size bound is sufficient. Some profiles below it also admit EF1 and fraction
 The proofs, programs and text were produced with heavy use of AI systems. Two independent AI reviews re-derived the proofs and checked both examples. The first also revised the text, and the second edited only this file. No human expert or journal has reviewed this work.
 
 Copyright 2026 dIHlHIb. [MIT for code and data, CC BY 4.0 for text](LICENSE).
+
+## Lean 4.19.0
+
+The existence theorem is **not** proved in Lean. Both families of counterexamples are, at integer parameters. [Sharp.lean](lean/Sharp.lean) proves the §5 obstruction for every integer t ≥ 16. Every EF1 allocation has a feasible rational fractional Pareto improvement, while the displayed whole-item allocation is EF1 and PO. The coefficient corollary covers every rational below one. [Repair.lean](lean/Repair.lean) proves conditional deletion and redistribution results for integer units. [Near.lean](lean/Near.lean) proves the §6 obstruction and the integral alternative for every pair of integers t, R ≥ 2. The extension to real parameters also remains outside.
+
+Run `sh check.sh` with the pinned toolchain. Only core and Std are needed. See [STATUS.md](STATUS.md) for the statements and limits.
+
+The Lean files were read and rebuilt in a separate AI review. No human expert has reviewed them.
