@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript when using this work."
+title: "A sharp size threshold for EF1 and fractional Pareto optimality"
+authors:
+  - name: "dIHlHIb"
+type: software
+version: "1.0.0"
+license:
+  - MIT
+  - CC-BY-4.0

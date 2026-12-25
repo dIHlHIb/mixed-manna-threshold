@@ -1,0 +1,214 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\usepackage[margin=0.98in]{geometry}
+\usepackage{mathptmx}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{RGB}{24,74,117}
+\newcommand{\pic}[3]{\par\medskip\centerline{\includegraphics[width=#2\linewidth]{#1.pdf}}\par{\small\sffamily\color{navy}#3\par}\medskip}
+\newcommand{\eqn}[1]{\par\smallskip\centerline{\color{navy}$\displaystyle #1$}\smallskip}
+\newcommand{\noteitem}[1]{\par{\small #1\par}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+\author{dIHlHIb}
+\date{December 2026}
+% running FAIR DIVISION     /     MIXED MANNA
+\title{A sharp size threshold for EF1 and fractional Pareto optimality}
+\begin{document}
+\maketitle
+
+Liu, Lu, Suzuki and Walsh [1] ask whether three or more agents with additive utilities can always divide indivisible goods and chores fairly and efficiently. Their efficiency test considers reassignments of whole items. We identify a domain admitting the stronger guarantee against fractional improvements. The general indivisible question remains open.
+
+\section{The guarantee and its scope}
+
+A complete allocation $A$ partitions a finite item set among $n$ agents. Write $v_i(S)$ for the sum of agent $i$'s real values on bundle $S$. For each ordered pair $i,j$, envy-freeness up to one item (EF1) requires $v_i(A_i) \ge v_i(A_j)$ either directly or after deleting one actual item from one of these two bundles. The deletion may depend on the pair. Pareto optimality (PO) excludes any complete reassignment making every agent weakly better off and at least one strictly better off. Fractional Pareto optimality (fPO) excludes even such reassignments using nonnegative shares of each item summing to one, valued linearly.
+
+Mackenzie and Suzuki [2] showed that EF1 and fPO can conflict. Shah [3] gives a single-chore obstruction and proves existence of EF1 and PO if some integral allocation gives everyone nonnegative utility. Earlier guarantees include restricted utility classes [4, 5]. Adding an item, transferring it, or deleting from both bundles offers further possibilities [3, 6, 7, 8]. Here every repair uses at most one deletion in total.
+
+\textbf{Theorem.} Call items liked by someone goods and those strictly disliked by everyone strict chores. Suppose that for all strict chores $c$,
+
+\eqn{v_i(c)=-b_i d_c,\qquad b_i,d_c>0,\qquad H=\max_c d_c,}
+
+with $H=0$ if there are none. If every positive $v_i(g)$ is at least $b_i H$, a complete EF1 and fPO allocation exists. Agents may disagree in sign on goods. No hypothesis on feasible utility levels is needed.
+
+The coefficient one is sharp as a uniform guarantee. For every smaller coefficient there is a three-agent instance with one common chore satisfying the weakened bound and admitting no EF1 and fPO allocation. Also, an arbitrarily small relative error in proportionality can defeat the guarantee however large the good is. Both examples admit EF1 and PO.
+
+\newpage
+
+\section{A common scale and compatible witnesses}
+
+We use copies as in Gafni et al. [9]. Our proof draws on the common weights and poorest-agent witnesses of Barman and Verma [6], the interlacing method of Cookson, Shah and Verma [7], and the combined treatment of goods and absent chores by Shah [3]. The size bound will turn a difference of prefix counts into deletion of an owned good. A separate argument handles negative minima.
+
+Set aside items with maximum value zero. Assign each to a zero valuer at the end. Its owner gains zero and others' evaluations weakly decrease. Any earlier deletion remains available. Such assignments maximize weighted welfare at all positive weights. Normalize row $i$ by dividing by $b_i$, preserving all comparisons. Continue to write $v_i$ for normalized values. Put $D=\sum_c d_c$.
+
+Restrict goods to positive valuers. Replace each chore by $n-1$ exemptions worth $d_c$ apiece, with at most one exemption of that type per agent. Exactly one agent has no exemption and bears the chore. Each agent's total benefit from goods and exemptions minus $D$ equals her own utility.
+
+\subsection*{A network with integer flows}
+
+Order the distinct eligible benefit levels of row $i$ as $0<t_{i1}<\cdots<t_{is_i}$ and let $t_{i0}=0$. A good supplies one unit and has a capacity-one arc to each eligible row at its own value there. A chore supplies $n-1$ units and has a capacity-one arc to every row at its cost. Within each row, arcs of unrestricted capacity lead down through consecutive levels and thence to a common sink of demand equal to total supply. Empty rows need no arcs. All flows are nonnegative and integral.
+
+A feasible flow is exactly a restricted allocation, identifying copies of the same exemption. The outflow $N_{ik}(A)$ of level $k$ counts benefits at least $t_{ik}$. Telescoping gives
+
+\eqn{v_i(A_i)=-D+\sum_k (t_{ik}-t_{i,k-1})N_{ik}(A).}
+
+At positive weights $w_i$, a maximizer of $\sum_i w_i v_i(A_i)$ assigns each item to a highest weighted valuer among all agents. Ineligible agents cannot maximize on a good. A fractional split cannot improve the weighted sum, so this certifies fPO.
+
+\textbf{Witness lemma.} Fix $\delta>0$. There are common positive weights summing to one and welfare-maximizing allocations $B^1,\ldots,B^n$ such that $j$ has minimum label among all agents in $B^j$, where
+
+\eqn{L_i(A)=w_i(v_i(A_i)+\delta).}
+
+For every row and level, the counts in any two witnesses differ by at most one.
+
+\newpage
+
+\section{Proof of the witness lemma}
+
+For $\epsilon>0$ and weights on the closed simplex, maximize over the finitely many flows the score
+
+\eqn{\sum_i w_i v_i(A_i)-\epsilon (\min_i w_i)\sum_{i,k}N_{ik}(A)^2.}
+
+Let $C_j$ consist of weights admitting some maximizer in which $j$ has minimum label. Each is a finite union of closed sets by continuity, and together they cover the simplex. On the boundary the penalty vanishes. Every strict chore then goes to an agent of weight zero. Positive-weight agents have nonnegative utility and strictly positive labels. Every zero-weight agent has label zero. Thus each $C_j$ contains the entire face $w_j=0$, and a common point must be interior.
+
+\subsection*{A common point}
+
+For one agent the assertion is immediate. Otherwise suppose the intersection empty. On a triangulation color each vertex by an index maximizing its distance to $C_j$. The largest distance is positive, so a vertex on a face can use only an index belonging to that face. A simplex of all colors exists by the following parity argument.
+
+In dimension $k$, count incidences between full-dimensional simplices and their facets with precisely colors $1,\ldots,k$. Interior facets count twice. Such boundary facets occur only on the side opposite index $k+1$, where their number is odd by induction from dimension zero. A simplex with all colors contributes once, one with just the first $k$ colors twice, and all others zero. Hence the number of simplices having all colors is odd.
+
+Repeat barycentric subdivision. Vertices of each new simplex average nested faces. The two averages for faces of sizes $a \le b$ differ by at most $(1-a/b)$ times the old diameter, so the mesh shrinks to zero. By compactness a subsequence of fully colored simplices converges to a point where every distance is maximal. Since the sets cover, one distance is zero. All are zero, a contradiction.
+
+\subsection*{Prefix counts and removal of the penalty}
+
+At a common point compare two optimal flows $F,G$. Their difference is a circulation. Take $|F_e-G_e|$ copies of arc $e$ oriented forward for positive difference and backward for negative. The balanced multigraph decomposes into unit simple cycles by tracing and removing cycles. If a chain arc differs by at least two, take a cycle using it. Subtract the signed cycle from $F$ and add it to $G$. Both flows remain between the original arc values, hence feasible. The combined linear score is unchanged. On each changed chain arc of absolute difference $r$, the sum of squares falls by $2(r-1)$. The total fall is positive and the penalty coefficient positive, contradicting optimality.
+
+As $\epsilon$ tends to zero take a subsequence with fixed witnesses and convergent weights. The bounded penalties vanish. Optimality for the linear objective and all label inequalities persist, as do the count bounds. A boundary limit would again exclude each positive-weight agent from being poorest in its witness. This proves the lemma.
+
+\newpage
+
+\section{Paying for a real deletion}
+
+Among the witnesses choose $A$ with largest minimum label $T$. Every agent $j$ is poorest in its own witness, so for any observer $i$,
+
+\eqn{w_j(v_j(B_j^j)+\delta)\le T \le w_i(v_i(A_i)+\delta).}
+
+Suppose $A_j$ contains a good. Choose a good $g$ of greatest value $h$ to its owner. Every exemption has value at most $h$ by the size hypothesis. Thus the counts of $A_j$ vanish above $h$. Through level $h$ they exceed the counts of $B_j^j$ by at most one. The telescoping formula gives $v_j(A_j)-v_j(B_j^j) \le h$. Since each remaining item maximizes its owner's weighted value,
+
+\eqn{w_i v_i(A_j\setminus\{g\}) \le w_j v_j(A_j\setminus\{g\}) \le w_j v_j(B_j^j) \le T.}
+
+Consequently deleting $g$ suffices up to error $\delta$ in the observer's normalized utility. If $T \ge 0$, every target bundle without a good already has value at most zero to the observer, so the same error bound suffices.
+
+\subsection*{When the minimum is negative}
+
+If $T<0$, every $j$ holds a strict chore in $B^j$, since its utility there is negative. A chore of common cost $d$ must go to an agent minimizing $w_i d$. All these witnesses have the same weights, so every weight is $1/n$.
+
+Freeze all bundles with strictly positive utility in $A$. Keep all goods in place. Among the remaining agents let $x_i$ be current utility and $m_i$ the largest cost held, zero if none. Whenever $x_i+m_i<x_j\le0$, move any chore held by $i$ to $j$. Such a chore exists because $x_i<0$. Its cost $d$ satisfies $0<d\le m_i<x_j-x_i$. Both new utilities $x_i+d$ and $x_j-d$ lie strictly inside the old interval. The group stays nonpositive, the minimum cannot decrease, and the sum of squares falls by $2d(x_j-x_i-d)>0$. Finiteness gives termination.
+
+Common costs and equal weights preserve itemwise optimality. The minimum label stays at least $T$, so the earlier deletion still protects comparisons to frozen bundles. In the final allocation $A'$, itemwise optimality gives $v_i(A'_j)\le v_j(A'_j)$. Frozen agents therefore do not envy the group. Inside it $x_i+m_i\ge x_j\ge v_i(A'_j)$, achieved by deleting at most one own chore.
+
+Finally let $\delta$ tend to zero. Choose a subsequence with the allocation and every deletion choice fixed. The comparisons hold exactly in the limit. Positive support at any one occurrence proves fPO without taking a limit of supporting weights. Restore the items of maximum value zero and undo the row scaling.
+
+\newpage
+
+\section{One chore makes the coefficient sharp}
+
+Let $t$ be an integer at least 16. List five goods and a common chore in the order $g,z,y_1,y_2,s,c$. The rows are
+
+\eqn{A\quad(3t+1,\ t-1,\ t-8,\ t-8,\ t-10,\ -t),}
+\eqn{B\quad(3t-1,\ t-2,\ t-6,\ t-6,\ t-9,\ -t),}
+\eqn{C\quad(3t,\ t-7,\ t-7,\ t-7,\ t-8,\ -t).}
+
+The smallest ratio of a good to the chore cost is $1-10/t$. For any coefficient $\rho<1$, also require $t\ge 10/(1-\rho)$ to meet the relaxed bound.
+
+\subsection*{Why fractional efficiency excludes fairness}
+
+Call the holder of $c$ the payer. If a good held by the payer is worth $u$ to the payer and more to another agent, give that agent a sufficiently small share $\alpha$ of the good together with share $\alpha u/t$ of the chore. The payer breaks even and the recipient gains. Thus under fPO a paying $A$ can hold only $g,z$ among the goods, a paying $B$ only the two copies of $y$, and a paying $C$ only $s$.
+
+If $C$ pays or if $A$ pays without $g$, the payer is negative and still has less than the value of $g$ after deleting the chore. The bundle containing $g$ stays nonnegative after any one deletion. If $B$ pays, at least two of $g,z,s$ go to the same nonpayer. To $B$ these are worth at least $2t-11$ together and at least $t-9$ each. The payer has at most $2t-12$ before the cost, and $t-12$ after it. Again EF1 fails.
+
+It remains for $A$ to pay and hold $g$. If $C$ holds $z$, send it to $A$ for a share $(t-1)/(3t+1)$ of $g$. Agent $A$ breaks even and $C$ gains since $3t(t-1)>(3t+1)(t-7)$. If $C$ holds a $y$, give it to $B$. Send shares $(t-6)/t$ of $c$ and $(t-6)/(3t+1)$ of $g$ from $A$ to $B$ and $C$ respectively. The first two agents break even and $C$ gains since $3t(t-6)>(3t+1)(t-7)$. Hence both copies of $y$ go to $B$ under fPO. Now $C$ has at most $s$, worth $t-8$, and values a single remaining $y$ at $t-7$.
+
+\subsection*{Whole-item improvements}
+
+Give the three agents $\{g,c\}$, $\{z,y_1\}$ and $\{y_2,s\}$. Utilities $2t+1,2t-8,2t-15$ all exceed $t$. Agent $A$ has no envy. The others can delete $g$ or a small opposing good. In a weak improvement losing $g$ would force $A$ to receive three small goods and another nonholder two. Thus $A$ keeps $g$. The others need two small goods each and cannot bear the cost. Agent $B$ has a best pair, unique up to the two identical columns. No strict gain remains.
+
+\newpage
+
+\section{Near proportionality and the copies formulation}
+
+We quantify the obstruction of Mackenzie and Suzuki [2, Appendix B.2]. For $t,R\ge2$, consider items $g,c_1,c_2,c_3$ with rows
+
+\eqn{A\quad(4Rt,\ -t,\ -t,\ -4t),}
+\eqn{B,C\quad(4Rt+1,\ -(t+1),\ -(t+1),\ -4t).}
+
+The costs are within a factor $1+1/t$ of the first row. The good is worth at least $R$ times the largest cost to each agent. These two parameters can be made arbitrarily large independently.
+
+\textbf{Fairness.} If $g$ and $c_3$ are apart, the holder of $c_3$ has at most zero even after dropping that chore. The good's bundle is worth at least $4Rt-2(t+1)>0$. Dropping $g$ instead leaves a bundle worth at least $-2(t+1)>-4t$. The pair must therefore stay together. Neither nonholder can bear both small chores because the other would be empty.
+
+\textbf{Efficiency.} If $A$ holds the pair, send $c_3$ and a share $1/R$ of $g$ to $B$. Agent $A$ breaks even and $B$ gains $1/R$. Otherwise write $H$ for the pair holder and $K$ for the other agent among $B,C$. Some small chore belongs to $H$ or $K$. Give it to $A$ with share $1/(4R)$ of $g$ from $H$. Agent $A$ breaks even. If $K$ supplied the chore, send share $(t+1)/(4t)$ of $c_3$ from $H$ to $K$ to keep $K$ indifferent. In either case $H$ sheds cost $t+1$ at a loss of $t+1/(4R)$, gaining strictly.
+
+\textbf{Integral alternative.} Give $A$ one small chore, $B$ everything else and $C$ nothing. Agent $B$ has positive utility and no envy. Against $B$ the others can delete $g$, and against $C$ agent $A$ can drop its own chore. In a weak improvement $B$ must keep $g$, $C$ can receive no chore, and $A$ can take at most one small chore and no large one. This leaves no strict gain.
+
+\subsection*{A corollary for goods with copies}
+
+Let $n\ge3$. Nonnegative types have one copy or $n-1$ copies with a cap of one per agent. Suppose every repeated type has values $b_i d_c>0$ and every positive singleton value is at least $b_i H$, with $H$ the largest $d_c$ or zero. There is an fPO allocation satisfying EF1 even if deletion must be from a type absent from the observer's bundle [9]. Ordinary copies EF1 may delete a common good [10].
+
+Replace each repeated type by one chore. A chore share $q$ corresponds in both directions to exemption share $1-q$. Caps and totals match. For each observer, subtracting the same total exemption value from every bundle restores the mixed comparisons and preserves improvements. Deleting an opposing singleton deletes an unshared good. Dropping one's own chore removes the other bundle's corresponding unshared exemption. Conversely every permitted deletion has one of these forms. Section 5 thus also proves sharpness for copies.
+
+\newpage
+
+\section{Exact checks and limits}
+
+The accompanying program enumerates every assignment in Sections 5 and 6, compares the displayed integral alternative with all possible reallocations and checks each ordered comparison with no deletion and all single deletions. It certifies a fractional improvement for every fair assignment by the following independent method.
+
+For each potential transfer of one item to a different agent, direct an edge from the loser to the gainer. Record positive loss $L$ and gain $G$ per unit. A good moves along the edge and a chore moves against it. Seek a simple cycle of two or three edges with product of gains strictly exceeding product of losses. Pick the first transfer amount positive. Set each next amount equal to the preceding gain times its amount divided by the next loss. This balances all intermediate agents and makes the first agent strictly better off. Scale all transfers to have maximum amount one. Items on the cycle are distinct, so the shares are feasible.
+
+\textbf{Counts.} Of 729 allocations, 152 are EF1 for $t=16,17$, and 150 for all real $t\ge18$. Two in each region use a three-edge certificate. Of 81 allocations in Section 6, 21 are EF1 for all real $t,R\ge2$. Four use three edges. The program tests two edges first. Every integral alternative claimed to be PO passes. For unbounded regions the program expands comparisons and cycle products in the independent nonnegative increments from the stated endpoints. Nonnegative coefficients certify weak inequalities, with a positive constant required for strictness. An undecided case stops the check.
+
+\subsection*{A three-agent trade}
+
+For example, take $t=16$ in Section 5. Give $A$ the items $g,z,c$, give $B$ the item $y_1$, and give $C$ the items $y_2,s$. This assignment is EF1. Both observers of $A$ can delete $g$, and $B$ can delete one of the goods held by $C$. The other comparisons need no deletion.
+
+Send $3/16$ of $g$ from $A$ to $C$, send $y_2$ from $C$ to $B$, and send $5/8$ of the chore from $A$ to $B$. The utility changes in row order are
+
+\eqn{10-49(3/16)=13/16,\qquad 10-16(5/8)=0,\qquad 48(3/16)-9=0.}
+
+This illustrates the role of fractional exchange. For the different EF1 and PO assignment displayed at the end of Section 5, exchange the entire $z$ from $B$ against $14/47$ of $g$ from $A$. Now $B$ breaks even, $C$ is unaffected and $A$ gains $15-49(14/47)=19/47$.
+
+\textbf{Limits.} The threshold is uniform. For example, identical rows $(1,-2)$ fall below it, but giving both items to one agent is EF1 and fPO. The existence proof gives no polynomial running time. The general indivisible EF1 and PO question for additive mixed manna remains open in the sources checked.
+
+\textbf{Disclosure.} Proofs, programs and text were produced with heavy use of AI systems. Independent AI review re-derived the proofs and checked both examples. No human expert or journal has reviewed this manuscript.
+
+\newpage
+
+\section{Prior work and references}
+
+The comparison in [1] uses whole items. In the mixed setting the impossibility examples of [2, 3] already show that optimizing over positive supporting weights can be too demanding. In particular, the four-item positive instance in [3, Lemma 17] has two goods of value one and a chore costing three or four. After scaling the chore to unit size, its smallest good is worth one quarter. Section 5 brings the minimum ratio arbitrarily close to one.
+
+In the other direction, the modifications permitted by [3, 6, 7, 8] differ from a single deletion. In particular, adding an absent chore to an envied bundle can lower its value even when there is no good of comparable size to remove. Section 4 uses a real good when available and treats a negative minimum separately. In the copies formulation, a deletion of a shared good can correspond to an absent chore. The restriction in [11] excludes this step.
+
+\subsection*{References}
+
+\noteitem{[1] Liu, Lu, Suzuki and Walsh. Mixed Fair Division: A Survey. arXiv:2306.09564v4, Open Question 2.}
+
+\noteitem{[2] Mackenzie and Suzuki. When One Good Is Not Enough: EF1 and Pareto Optimality Are Not Compatible for Submodular Valuations. arXiv:2607.17811v1, Appendix B.2.}
+
+\noteitem{[3] Shah. The Surprising Frontier of Fairness and Efficiency for Mixed Manna. University of Toronto manuscript, Section 3, Theorem 4 and Lemma 17.}
+
+\noteitem{[4] Aleksandrov and Walsh. Two Algorithms for Additive and Fair Division of Mixed Manna. arXiv:2007.04129.}
+
+\noteitem{[5] Livanos, Mehta and Murhekar. (Almost) Envy-Free, Proportional and Efficient Allocations of an Indivisible Mixed Manna. arXiv:2202.02672.}
+
+\noteitem{[6] Barman and Verma. Introspectively Envy-Free and Efficient Allocation of Indivisible Mixed Manna. arXiv:2509.18673v4, Appendix A.}
+
+\noteitem{[7] Cookson, Shah and Verma. Fair and Efficient Balanced Allocations for Additive Valuations. arXiv:2608.06325v1.}
+
+\noteitem{[8] Lin, Liu, Tao and Zhou. Almost Envy-Freeness for Additive Mixed Manna with Entitlements: Deterministic and Randomized Guarantees. arXiv:2609.02724v1.}
+
+\noteitem{[9] Gafni, Huang, Lavi and Talgam-Cohen. Unified Fair Allocation of Goods and Chores via Copies. arXiv:2109.08671v2.}
+
+\noteitem{[10] Shah. Computing Fair and Efficient Allocations of Indivisible Chores is PPAD-Complete. Section 5.}
+
+\noteitem{[11] Cookson, Ebadian and Shah. Constrained Fair and Efficient Allocations. Definition 4.}
+\end{document}

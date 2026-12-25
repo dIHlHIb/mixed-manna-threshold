@@ -1,0 +1,21 @@
+region | EF1 | two-edge certificates | three-edge certificates
+single 16 152 150 2
+single 17 152 150 2
+single t>=18 150 148 2
+nearby t>=2 and R>=2 21 17 4
+single 18 150 148 2
+single 32 150 148 2
+single 1000 150 148 2
+single 1000000 150 148 2
+nearby 2 2 21 17 4
+nearby 2 3 21 17 4
+nearby 2 1000 21 17 4
+nearby 3 2 21 17 4
+nearby 3 3 21 17 4
+nearby 3 1000 21 17 4
+nearby 16 2 21 17 4
+nearby 16 3 21 17 4
+nearby 16 1000 21 17 4
+nearby 1000000 2 21 17 4
+nearby 1000000 3 21 17 4
+nearby 1000000 1000 21 17 4
