@@ -4,22 +4,28 @@ set -eu
 export CC=cc
 work=.proof-check-$$
 mkdir "$work"
-trap 'rm -f "$work"/Test.lean "$work"/log; rmdir "$work"' 0
+trap 'rm -f "$work"/Test.lean "$work"/log "$work"/*.olean; rmdir "$work"' 0
 trap 'exit 1' INT HUP TERM
 run() {
-    if [ -n "${LEAN_QUEUE:-}" ]; then
-        "$LEAN_QUEUE" lean -j1 "$@"
-    else
-        lean -j1 "$@"
-    fi
+    lean -j1 "$@"
 }
 run --version | grep -F 'version 4.19.0,'
+export LEAN_PATH="$PWD/$work"
+modules="Sharp Near Repair Scalars Finite Market Prices Least Targets Layers Transfers Nonnegative Negative Normalization Existence"
 for src in lean/*.lean; do
-    if grep -En '^[[:space:]]*prefix[[:space:]:]|(^|[^[:alnum:]_])(sorry|sorryAx|admit|axiom|unsafe|implemented_by|native_decide|extern|opaque|syntax|macro|elab|notation|infix[lr]?|postfix|initialize|run_tac)([^[:alnum:]_]|$)' "$src"; then
+    case " $modules " in
+        *" $(basename "$src" .lean) "*) ;;
+        *) echo "Unlisted source $src" >&2; exit 1 ;;
+    esac
+    if grep -En '^[[:space:]]*prefix[[:space:]:]|(^|[^[:alnum:]_])(sorry|sorryAx|admit|axiom|unsafe|implemented_by|implementedBy|allowUnsafeReducibility|native_decide|extern|opaque|syntax|macro|elab|notation|infix[lr]?|postfix|initialize|run_tac)([^[:alnum:]_]|$)' "$src"; then
         echo "Forbidden source construct in $src" >&2
         exit 1
     fi
-    if ! run -DwarningAsError=true "$src" >"$work/log" 2>&1; then
+done
+for mod in $modules; do
+    src=lean/$mod.lean
+    test -f "$src"
+    if ! run -DwarningAsError=true -o "$work/$mod.olean" "$src" >"$work/log" 2>&1; then
         cat "$work/log" >&2
         exit 1
     fi
@@ -68,6 +74,22 @@ mutate() {
 audit Near together obstruction bounds witnessFair witnessPO near exampleTwo
 audit Sharp obstruction witnessFair witnessPO profile sharpness example16
 audit Repair interlace deleteGood commonWeight redistribute exampleMove exampleDeletion
+audit Scalars mulLt
+audit Finite pairLt
+audit Market supportedPO
+audit Prices extend attainable
+audit Least optimal bounded
+audit Targets feasibleOf
+audit Layers optimize incoming
+audit Transfers noMove
+audit Nonnegative optimalFair fromNonnegative
+audit Negative settled negativeFair
+audit Normalization normalizedExistence normalize restoreFair restorePO
+audit Existence existence atBoundary exampleExistence
+mutate Existence '/^theorem existence /,/ := by$/s/b i\*d c ≤ m.v i g/b i*d c ≤ m.v i g + 1/' 'weaken the size threshold by one'
+mutate Existence '/^theorem atBoundary /,/ := by$/s/(true,false) = 4/(true,false) = 5/' 'raise the boundary good by one'
+mutate Negative '/^theorem settled /,/ := by$/s/own m A j ≤ without m A i i c/own m A j < without m A i i c/' 'require strict comparison after dropping a chore'
+mutate Existence '/^theorem existence /,/ := by$/s/EF1 m A ∧ fPO m A/(∀ i j, bundle m A i j ≤ own m A i) ∧ fPO m A/' 'demand envy-freeness without any deletion'
 mutate Sharp '/^theorem profile /,/ := by$/s/value t A s = t-10/value t A s = t-9/' 'raise the exact minimum by one'
 mutate Repair '/^theorem interlace /,/ := by$/s/mass a h ≤ mass b h + h/mass a h + 1 ≤ mass b h + h/' 'save one more unit in interlacing'
 mutate Repair '/^theorem deleteGood /,/ := by$/s/: other ≤ self := by/: other < self := by/' 'require a strict comparison after deletion'
